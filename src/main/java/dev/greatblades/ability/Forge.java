@@ -118,8 +118,8 @@ public final class Forge {
             Fx.sound(w, at, SoundEvents.ENTITY_PLAYER_LEVELUP, 0.8f, 0.8f);
             Fx.shake(w, at, legendary ? 1.6f : 0.8f, 12);
             Fx.p(w, ParticleTypes.EXPLOSION, at, 1, 0, 0);
-            Fx.p(w, ParticleTypes.END_ROD, at, 40, 0.1, 0.3);
-            Fx.p(w, ParticleTypes.FIREWORK, at, 30, 0.1, 0.25);
+            Fx.p(w, ParticleTypes.END_ROD, at, 24, 0.1, 0.18);
+            Fx.p(w, ParticleTypes.FIREWORK, at, 12, 0.1, 0.15);
             Fx.p(w, Fx.dust(color, 2.0f), at, 50, 0.8, 0.1);
             Vfx.scaleTo(holder, legendary ? 4.5f : 3.0f, 2);
             Scheduler.later(null, 3, () -> Vfx.scaleTo(holder, 0.01f, 6));
