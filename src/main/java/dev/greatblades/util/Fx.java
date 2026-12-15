@@ -22,7 +22,7 @@ import net.minecraft.util.math.random.Random;
 public final class Fx {
 
     private static final Random RANDOM = Random.create();
-    private static final double EYE_CLEAR = 1.6;
+    private static final double EYE_CLEAR = 2.0;
 
     private Fx() {
     }
@@ -74,10 +74,18 @@ public final class Fx {
         p(w, e, at, count, spread, spread, spread, speed);
     }
 
+    /** How far from a camera a particle must be: big puffs need a lot more room. */
+    private static double clearance(ParticleEffect e) {
+        if (e == ParticleTypes.EXPLOSION || e == ParticleTypes.EXPLOSION_EMITTER) return 6.0;
+        if (e == ParticleTypes.CLOUD || e == ParticleTypes.LARGE_SMOKE || e == ParticleTypes.POOF) return 3.0;
+        return EYE_CLEAR;
+    }
+
     public static void p(ServerWorld w, ParticleEffect e, Vec3d at, int count, double dx, double dy, double dz, double speed) {
         count = density(count);
         if (count <= 0) return;
-        double reach = Math.max(dx, Math.max(dy, dz)) * 2.2 + EYE_CLEAR;
+        double clear = clearance(e);
+        double reach = Math.max(dx, Math.max(dy, dz)) * 2.2 + clear;
         if (!nearEyes(w, at, reach)) {
             w.spawnParticles(e, true, false, at.x, at.y, at.z, count, dx, dy, dz, speed);
             return;
@@ -85,14 +93,14 @@ public final class Fx {
         int n = Math.min(count, 60);
         for (int i = 0; i < n; i++) {
             Vec3d q = at.add(RANDOM.nextGaussian() * dx, RANDOM.nextGaussian() * dy, RANDOM.nextGaussian() * dz);
-            if (nearEyes(w, q, EYE_CLEAR)) continue;
+            if (nearEyes(w, q, clear)) continue;
             w.spawnParticles(e, true, false, q.x, q.y, q.z, 1, 0, 0, 0, speed);
         }
     }
 
     /** One particle that flies in {@code dir} at {@code speed}. */
     public static void vel(ServerWorld w, ParticleEffect e, Vec3d at, Vec3d dir, double speed) {
-        if (density(1) == 0 || nearEyes(w, at, EYE_CLEAR)) return;
+        if (density(1) == 0 || nearEyes(w, at, clearance(e))) return;
         w.spawnParticles(e, true, false, at.x, at.y, at.z, 0, dir.x, dir.y, dir.z, speed);
     }
 

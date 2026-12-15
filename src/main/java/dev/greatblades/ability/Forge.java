@@ -72,7 +72,7 @@ public final class Forge {
         Vfx.pulse(p, holder, legendary ? 2.2f : 1.4f, rise, 0, 0);
         DisplayEntity.ItemDisplayEntity blade3d = adopt(w, d, start, rise + 30);
         if (blade3d == null) return;
-        final float bladeScale = blade.isGreatsword() ? 1.6f : 1.35f;
+        final float bladeScale = blade.isGreatsword() ? 1.1f : 0.95f;
         Vfx.set(blade3d, new Vector3f(), new Quaternionf(), new Vector3f(0.2f), 0);
 
         Fx.sound(w, start, SoundEvents.BLOCK_SMITHING_TABLE_USE, 1.0f, 0.8f);
@@ -132,9 +132,9 @@ public final class Forge {
                     Fx.line(w, Fx.dust(blade.accent, 1.2f), at, at.add(Math.cos(a) * 3, 2.5, Math.sin(a) * 3), 0.3, 1, 0.05);
                 }
             }
-            p.sendMessage(Text.literal("⚔ Forged: ").formatted(Formatting.GOLD)
+            p.sendMessage(Text.literal("Forged: ").formatted(Formatting.GOLD)
                     .append(Text.literal(blade.displayName).withColor(color))
-                    .append(Text.literal(" ⚔").formatted(Formatting.GOLD)), true);
+                    .append(Text.literal("!").formatted(Formatting.GOLD)), true);
 
             // the blade flies to your hand
             Scheduler.repeat(null, 10, age -> {

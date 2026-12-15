@@ -128,6 +128,8 @@ public final class Slash {
         Carver carver = new Carver(c);
         Set<Integer> hitIds = new HashSet<>();
         Vec3d[] pos = {origin};
+        // level or upward slashes don't dig into the floor you stand on; aim down to carve the ground
+        final int floorY = pitch > 0.5f ? Integer.MIN_VALUE : BlockPos.ofFloored(c.feet().add(0, 0.2, 0)).getY();
         int[] blockedTicks = {0};
 
         Scheduler.run(null, age -> {
@@ -176,7 +178,7 @@ public final class Slash {
                         Vec3d q = pt.add(up.multiply(t * 0.55));
                         for (int k = 0; k <= (speed > 1.1 ? 1 : 0); k++) {
                             BlockPos bp = BlockPos.ofFloored(q.subtract(f.multiply(k * speed * 0.5)));
-                            if (!done.add(bp)) continue;
+                            if (bp.getY() < floorY || !done.add(bp)) continue;
                             samples++;
                             if (carver.blocks(bp)) {
                                 walls++;

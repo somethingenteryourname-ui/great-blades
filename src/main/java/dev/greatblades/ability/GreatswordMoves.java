@@ -89,7 +89,7 @@ public final class GreatswordMoves {
             Fx.sound(c.w(), ground, SoundEvents.ENTITY_GENERIC_EXPLODE, 1.2f, 0.7f);
             Fx.shake(c.w(), ground, 2.6f, 30);
             Moves.kick(c.p(), 2.0f, 8, -6f);
-            Fx.p(c.w(), ParticleTypes.EXPLOSION, ground.add(0, 0.3, 0), 2, 0.3, 0);
+            Fx.p(c.w(), ParticleTypes.EXPLOSION, ground.add(dir.multiply(1.5)).add(0, 0.3, 0), 2, 0.3, 0);
             Fx.ringOut(c.w(), ParticleTypes.CLOUD, ground.add(0, 0.15, 0), 0.6, 26, 0.35);
             Fx.ringOut(c.w(), Fx.dust(c.color(), 1.6f), ground.add(0, 0.2, 0), 0.6, 30, 0.45);
             Slash.flash(c, Vfx.Sprite.SLASH, ground.add(0, 1.1, 0).add(dir.multiply(1.6)), c.p().getYaw(), 0f,

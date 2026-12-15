@@ -3,6 +3,7 @@ package dev.greatblades.client.test;
 import dev.greatblades.ability.Forge;
 import dev.greatblades.ability.Moves;
 import dev.greatblades.fx.Vfx;
+import dev.greatblades.item.ModEnchants;
 import dev.greatblades.item.ModItems;
 import dev.greatblades.util.Scheduler;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -241,6 +242,23 @@ public class BladeFxGameTest implements FabricClientGameTest {
             view(ctx, Perspective.FIRST_PERSON);
             ctx.waitTicks(14);
             ctx.takeScreenshot("25_forge_done");
+
+            // ---- power-up runes and the enchantments
+            sp.getServer().runOnServer(server -> {
+                ServerPlayerEntity p = player(server);
+                ServerWorld w = (ServerWorld) p.getEntityWorld();
+                p.setStackInHand(Hand.MAIN_HAND, new ItemStack(ModItems.NETHERITE_GREATSWORD));
+                p.setStackInHand(Hand.OFF_HAND, new ItemStack(ModItems.RUNE_TITAN, 3));
+                for (int i = 0; i < 3; i++) p.getOffHandStack().use(w, p, Hand.OFF_HAND);
+                p.setStackInHand(Hand.OFF_HAND, new ItemStack(ModItems.RUNE_RENDING, 1));
+                p.getOffHandStack().use(w, p, Hand.OFF_HAND);
+                System.out.println("RUNE_TEST titans_edge=" + ModEnchants.level(w, p.getMainHandStack(), ModEnchants.TITANS_EDGE)
+                        + " rending=" + ModEnchants.level(w, p.getMainHandStack(), ModEnchants.RENDING)
+                        + " registry=" + (ModEnchants.entry(w, ModEnchants.TEMPEST) != null) + "," + (ModEnchants.entry(w, ModEnchants.AFTERSHOCK) != null));
+                p.setStackInHand(Hand.OFF_HAND, ItemStack.EMPTY);
+            });
+            ctx.waitTicks(10);
+            ctx.takeScreenshot("26_rune_powered");
         }
     }
 }
