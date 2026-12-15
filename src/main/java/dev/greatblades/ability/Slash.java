@@ -93,7 +93,9 @@ public final class Slash {
             this.c = c;
             this.origin = c.eye().add(0, -0.35, 0).add(c.look().multiply(1.2));
             this.yaw = c.p().getYaw();
-            this.pitch = c.p().getPitch();
+            // slashes fly level (through walls, over the ground) unless you clearly aim up or down
+            float look = c.p().getPitch();
+            this.pitch = Math.abs(look) < 28f ? 0f : look - Math.signum(look) * 28f;
             s.color = c.color();
             s.accent = c.accent();
         }

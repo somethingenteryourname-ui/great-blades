@@ -23,7 +23,7 @@ import java.util.Map;
 public final class BodyPoses {
 
     // the two-handed grip: both hands meet on the hilt in front of the body
-    private static final float GRP = -0.62f, GRY = -0.28f, GLP = -0.72f, GLY = 0.58f;
+    private static final float GRP = -0.32f, GRY = -0.30f, GLP = -0.45f, GLY = 0.62f;
 
     private static final Map<Anim, Keyframes> TRACKS = new EnumMap<>(Anim.class);
 

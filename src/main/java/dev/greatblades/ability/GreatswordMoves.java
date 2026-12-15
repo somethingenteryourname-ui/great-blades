@@ -92,8 +92,8 @@ public final class GreatswordMoves {
             Fx.p(c.w(), ParticleTypes.EXPLOSION, ground.add(0, 0.3, 0), 2, 0.3, 0);
             Fx.ringOut(c.w(), ParticleTypes.CLOUD, ground.add(0, 0.15, 0), 0.6, 26, 0.35);
             Fx.ringOut(c.w(), Fx.dust(c.color(), 1.6f), ground.add(0, 0.2, 0), 0.6, 30, 0.45);
-            Slash.flash(c, Vfx.Sprite.SLASH, c.feet().add(0, 1.2, 0).add(dir.multiply(1.4)), c.p().getYaw(), 70f,
-                    Math.PI / 2, (float) (3.6 * size), c.accent(), 1, 1, 3);
+            Slash.flash(c, Vfx.Sprite.SLASH, ground.add(0, 1.1, 0).add(dir.multiply(1.6)), c.p().getYaw(), 0f,
+                    Math.PI / 2, (float) (3.4 * size), c.accent(), 1, 1, 3);
 
             Carver carver = new Carver(c);
             Set<Integer> hitIds = new HashSet<>();

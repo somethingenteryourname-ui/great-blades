@@ -66,7 +66,7 @@ public final class Forge {
         show.setCount(1);
         ((ItemDisplayInvoker) d).gb$setItemStack(show);
         ((ItemDisplayInvoker) d).gb$setItemDisplayContext(ItemDisplayContext.FIXED);
-        Vec3d start = base.add(0, 0.2, 0);
+        Vec3d start = base.add(0, 0.05, 0);
         // reuse the effect bookkeeping (auto removed even after a crash)
         DisplayEntity.ItemDisplayEntity holder = Vfx.sprite(w, start, Vfx.Sprite.FLARE, color, DisplayEntity.BillboardMode.CENTER, 0.01f, rise + 30);
         Vfx.pulse(p, holder, legendary ? 2.2f : 1.4f, rise, 0, 0);
@@ -82,7 +82,7 @@ public final class Forge {
 
         Scheduler.repeat(null, rise, age -> {
             float f = age / (float) rise;
-            Vec3d at = start.add(0, f * 1.4, 0);
+            Vec3d at = start.add(0, f * 0.75, 0);
             Vfx.moveTo(blade3d, at);
             if (age % 2 == 0) {
                 float spin = (float) (age * (0.25 + f * 0.6));
@@ -106,13 +106,13 @@ public final class Forge {
             if (age % 4 == 0) {
                 for (int i = 0; i < 20; i++) {
                     double a = i * Math.PI * 2 / 20 + age * 0.1;
-                    Fx.p(w, Fx.dust(color, 0.7f), start.add(Math.cos(a) * 0.9, f * 1.6, Math.sin(a) * 0.9), 1, 0.01, 0);
+                    Fx.p(w, Fx.dust(color, 0.7f), start.add(Math.cos(a) * 0.9, f * 1.0, Math.sin(a) * 0.9), 1, 0.01, 0);
                 }
             }
         });
 
         Scheduler.later(null, rise, () -> {
-            Vec3d at = start.add(0, 1.4, 0);
+            Vec3d at = start.add(0, 0.75, 0);
             Fx.sound(w, at, SoundEvents.BLOCK_BEACON_ACTIVATE, 1.0f, 1.4f);
             Fx.sound(w, at, SoundEvents.ITEM_TRIDENT_THUNDER, legendary ? 1.0f : 0.5f, 1.4f);
             Fx.sound(w, at, SoundEvents.ENTITY_PLAYER_LEVELUP, 0.8f, 0.8f);

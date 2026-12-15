@@ -64,15 +64,25 @@ public final class KatanaMoves {
 
         Scheduler.later(c.p(), 4, () -> {
             Vec3d look = c.look();
-            Vec3d dir = new Vec3d(look.x, Math.max(-0.35, Math.min(0.35, look.y)), look.z).normalize();
+            float pitch = c.p().getPitch();
+            // along the ground, unless you clearly look up or down
+            Vec3d dir = Math.abs(pitch) < 35f ? c.flatLook()
+                    : new Vec3d(look.x, Math.max(-0.5, Math.min(0.5, look.y)), look.z).normalize();
             double max = 12 * c.size() * c.reach();
-            Vec3d from = c.feet();
+            Vec3d from = c.feet().add(0, 0.05, 0);
             Vec3d to = from;
-            // walk the path until something solid is in the way
+            double lift = 0;
+            // walk the path until something solid is in the way (steps up one block like walking up a slope)
             for (double t = 0.5; t <= max; t += 0.5) {
-                Vec3d next = from.add(dir.multiply(t));
-                Box b = c.p().getBoundingBox().offset(next.subtract(c.feet()));
-                if (!c.w().isSpaceEmpty(c.p(), b)) break;
+                Vec3d next = from.add(dir.multiply(t)).add(0, lift, 0);
+                Box b = c.p().getBoundingBox().offset(next.subtract(c.feet())).contract(0.02);
+                if (!c.w().isSpaceEmpty(c.p(), b)) {
+                    Vec3d up = next.add(0, 1.0, 0);
+                    Box bu = c.p().getBoundingBox().offset(up.subtract(c.feet())).contract(0.02);
+                    if (!c.w().isSpaceEmpty(c.p(), bu)) break;
+                    lift += 1.0;
+                    next = up;
+                }
                 to = next;
             }
             final Vec3d end = to;
@@ -105,7 +115,7 @@ public final class KatanaMoves {
             // grass, flowers and leaves along the path get sliced
             Carver carver = new Carver(c, Math.min(c.cutHardness(), 0.6f));
             for (double t = 0; t <= from.distanceTo(end); t += 0.5) {
-                Vec3d p = from.add(dir.multiply(t));
+                Vec3d p = from.lerp(end, t / Math.max(0.5, from.distanceTo(end)));
                 for (int y = 0; y <= 1; y++) {
                     BlockPos bp = BlockPos.ofFloored(p.add(0, y + 0.3, 0));
                     BlockState s = c.w().getBlockState(bp);

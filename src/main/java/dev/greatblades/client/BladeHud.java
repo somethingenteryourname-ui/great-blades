@@ -49,8 +49,8 @@ public final class BladeHud {
         int y = sh - 3 * rowH - 4;
         if (x + w > sw - 2) {
             // narrow window: put the panel above the hotbar instead
-            x = sw / 2 - w / 2;
-            y = sh - 3 * rowH - 52;
+            x = 4;
+            y = 4;
         }
         int col = 0xFF000000 | blade.color;
         ctx.fill(x - 2, y - 2, x + w, y + 3 * rowH, 0x88000000);
