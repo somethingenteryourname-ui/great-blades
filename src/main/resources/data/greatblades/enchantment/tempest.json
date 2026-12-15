@@ -1,0 +1,37 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.greatblades.tempest"
+  },
+  "effects": {
+    "minecraft:attributes": [
+      {
+        "amount": {
+          "type": "minecraft:linear",
+          "base": 0.06,
+          "per_level_above_first": 0.06
+        },
+        "attribute": "minecraft:attack_speed",
+        "id": "greatblades:enchantment.tempest",
+        "operation": "add_multiplied_base"
+      }
+    ]
+  },
+  "max_cost": {
+    "type": "minecraft:linear",
+    "base": 50,
+    "per_level_above_first": 12
+  },
+  "max_level": 3,
+  "min_cost": {
+    "type": "minecraft:linear",
+    "base": 10,
+    "per_level_above_first": 12
+  },
+  "primary_items": "#greatblades:enchantable/blades",
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#greatblades:enchantable/blades",
+  "weight": 2
+}

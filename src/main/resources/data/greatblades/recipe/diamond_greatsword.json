@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "D": "minecraft:diamond",
+    "B": "minecraft:diamond_block",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "  D",
+    "DB ",
+    "SD "
+  ],
+  "result": {
+    "count": 1,
+    "id": "greatblades:diamond_greatsword"
+  }
+}

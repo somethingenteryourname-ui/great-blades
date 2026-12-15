@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": "minecraft:magma_cream",
+    "I": "minecraft:iron_block",
+    "R": "greatblades:rune_stone"
+  },
+  "pattern": [
+    " M ",
+    "IRI",
+    " M "
+  ],
+  "result": {
+    "count": 1,
+    "id": "greatblades:rune_of_aftershock"
+  }
+}

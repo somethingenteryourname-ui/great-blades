@@ -1,0 +1,37 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.greatblades.aftershock"
+  },
+  "effects": {
+    "minecraft:knockback": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 0.5,
+            "per_level_above_first": 0.5
+          }
+        }
+      }
+    ]
+  },
+  "max_cost": {
+    "type": "minecraft:linear",
+    "base": 55,
+    "per_level_above_first": 14
+  },
+  "max_level": 3,
+  "min_cost": {
+    "type": "minecraft:linear",
+    "base": 10,
+    "per_level_above_first": 14
+  },
+  "primary_items": "#greatblades:enchantable/blades",
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#greatblades:enchantable/blades",
+  "weight": 2
+}

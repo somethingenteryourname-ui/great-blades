@@ -1,0 +1,37 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.greatblades.rending"
+  },
+  "effects": {
+    "minecraft:armor_effectiveness": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": -0.1,
+            "per_level_above_first": -0.1
+          }
+        }
+      }
+    ]
+  },
+  "max_cost": {
+    "type": "minecraft:linear",
+    "base": 50,
+    "per_level_above_first": 12
+  },
+  "max_level": 3,
+  "min_cost": {
+    "type": "minecraft:linear",
+    "base": 12,
+    "per_level_above_first": 12
+  },
+  "primary_items": "#greatblades:enchantable/blades",
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#greatblades:enchantable/blades",
+  "weight": 2
+}

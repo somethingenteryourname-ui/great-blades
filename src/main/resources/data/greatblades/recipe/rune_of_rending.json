@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "minecraft:tnt",
+    "F": "minecraft:flint",
+    "R": "greatblades:rune_stone"
+  },
+  "pattern": [
+    " T ",
+    "FRF",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "greatblades:rune_of_rending"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "anvil_cost": 3,
+  "description": {
+    "translate": "enchantment.greatblades.titans_edge"
+  },
+  "effects": {
+    "minecraft:damage": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 2.0,
+            "per_level_above_first": 2.0
+          }
+        }
+      }
+    ]
+  },
+  "max_cost": {
+    "type": "minecraft:linear",
+    "base": 40,
+    "per_level_above_first": 9
+  },
+  "max_level": 5,
+  "min_cost": {
+    "type": "minecraft:linear",
+    "base": 5,
+    "per_level_above_first": 9
+  },
+  "primary_items": "#greatblades:enchantable/blades",
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#greatblades:enchantable/blades",
+  "weight": 4
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "minecraft:diamond",
+    "B": "minecraft:blaze_powder",
+    "R": "greatblades:rune_stone"
+  },
+  "pattern": [
+    " D ",
+    "BRB",
+    " D "
+  ],
+  "result": {
+    "count": 1,
+    "id": "greatblades:rune_of_the_titan"
+  }
+}

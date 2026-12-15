@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "greatblades:iron_greatsword",
+    "greatblades:diamond_greatsword",
+    "greatblades:netherite_greatsword",
+    "greatblades:titans_cleaver",
+    "greatblades:iron_katana",
+    "greatblades:diamond_katana",
+    "greatblades:netherite_katana",
+    "greatblades:dragonfang"
+  ]
+}

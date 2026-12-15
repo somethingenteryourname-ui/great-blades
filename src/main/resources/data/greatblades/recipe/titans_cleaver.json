@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": "minecraft:nether_star",
+    "N": "minecraft:netherite_ingot",
+    "G": "greatblades:netherite_greatsword",
+    "B": "minecraft:blaze_rod"
+  },
+  "pattern": [
+    "  H",
+    "NG ",
+    "BN "
+  ],
+  "result": {
+    "count": 1,
+    "id": "greatblades:titans_cleaver"
+  }
+}

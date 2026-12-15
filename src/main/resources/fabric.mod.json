@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "greatblades",
+  "version": "${version}",
+  "name": "Great Blades",
+  "description": "Craft huge greatswords and katanas. Unleash giant slashes that fly through the air, cleave trenches into the ground and send out shockwaves, with dramatic body animations, special enchantments and power-up runes.",
+  "authors": [
+    "Vorinity_"
+  ],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/greatblades/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.greatblades.GreatBlades"
+    ],
+    "client": [
+      "dev.greatblades.client.GreatBladesClient"
+    ],
+    "fabric-client-gametest": [
+      "dev.greatblades.client.test.BladeFxGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "greatblades.mixins.json"
+  ]
+}

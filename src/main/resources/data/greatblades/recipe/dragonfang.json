@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": "minecraft:nether_star",
+    "E": "minecraft:echo_shard",
+    "K": "greatblades:netherite_katana",
+    "B": "minecraft:breeze_rod"
+  },
+  "pattern": [
+    "  H",
+    "EK ",
+    "BE "
+  ],
+  "result": {
+    "count": 1,
+    "id": "greatblades:dragonfang"
+  }
+}
