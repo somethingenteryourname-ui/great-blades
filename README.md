@@ -34,10 +34,44 @@ If you also have Power Ascension installed, both mods use R / G / H: change one 
 | Diamond Katana | 8 | fast | + deepslate, ores |
 | Netherite Katana | 9.5 | fast | + harder blocks |
 | **Dragonfang** (legendary) | 12 | fastest (2.2) | almost everything; void edge staggers enemies |
+| Twin Iron / Diamond / Netherite Katanas | 8.5 / 10 / 11.5 | 2.3 | like the katana of the same tier |
+| **Twin Dragonfangs** (legendary) | 14 | 2.5 | almost everything |
+
+The blades are detailed 64x64 textures with a light glint that sweeps along the steel every few seconds.
 
 Higher tiers also make the moves bigger, stronger and recharge faster. Blades are swords to the game, so **Sharpness, Sweeping Edge, Looting, Fire Aspect, Unbreaking and Mending** all work on them too. Moves never break bedrock, obsidian, chests, furnaces or anything else with an inventory, and never touch water or lava.
 
+## Twin Katanas
+
+Craft **two katanas of the same kind** together (shapeless, anywhere in the grid) to get Twin Katanas: one blade in each hand. Keep your off hand empty and the second blade appears there by itself (it can't be dropped or stored, and it vanishes when you switch away). They swing faster, their attacks alternate between your hands, and they have their own moves:
+
+| Key | Twin Katanas |
+|---|---|
+| **R** | **Cross Fang**: both blades raised crossed, then two slashes fly forward as one X |
+| **G** | **Whirlwind**: spin forward with arms out, a ring of blades cuts everything around you and pulls enemies in |
+| **H** | **Petal Storm**: flash from enemy to enemy (up to 7), slicing each one, then a giant X |
+
+## Real swings and mastery
+
+Every normal attack with a blade is a real cut (wind-up, fast strike, follow-through) in first and third person, chained into combos. Greatswords swing slow and heavy with both hands, katanas fast with one.
+
+**Mastery** (0 to 10, separate for greatswords, katanas and twin katanas) grows the longer you use a kind of blade: hits, moves, defeated enemies and just wielding it all count. It's saved with your world and shown under the moves panel. Every level gives +0.35 hit damage, +2.5% attack speed, +5% move damage and 2.5% faster recharge, and your movements get more professional:
+
+* **0-2**: two simple diagonal cuts, a bit stiff and slow
+* **3**: horizontal cuts join the combo
+* **6**: overhead chops, and you flourish your blade after every move
+* **9**: rising cuts and thrusts; swings leave a trail in your blade's color
+* **10**: the fastest, widest, cleanest swings, double-twirl flourish
+
+`/greatblades mastery` shows your levels.
+
 ## Recipes
+
+![Blade recipes](recipes/blade-recipes.png)
+
+![Rune recipes](recipes/rune-recipes.png)
+
+
 
 **Iron / Diamond Greatsword** (I = iron ingot or diamond, B = iron block or diamond block, S = stick):
 ```
@@ -104,6 +138,7 @@ Commands (in single player you can use them without cheats):
 * `/greatblades destruction false` turns off all block breaking (`true` turns it back on).
 * `/greatblades drops true` makes blocks broken by moves drop as items (off by default, so big cuts don't flood the ground).
 * `/greatblades nocooldown` (cheats) no cooldowns, for testing.
+* `/greatblades mastery set katana 10` (cheats) sets a mastery level (greatsword, katana or twin).
 
 More settings are in `config/greatblades.json`: damage and cooldown multipliers, the most blocks one move may break, particle amount, camera shake, body animations, first person animations, the two-handed greatsword grip and the crafting animation.
 

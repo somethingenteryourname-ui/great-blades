@@ -139,7 +139,7 @@ public final class SwingTracker {
         float yaw = p.getYaw();
         boolean master = s.skill() >= 0.5f;
         int color = master ? s.color() : 0xEEF2F6;
-        float size = 0.35f + 0.45f * s.skill();
+        float size = 0.3f + 0.32f * s.skill();
         double reach = s.kind() == BladeKind.GREATSWORD ? 1.9 : 1.5;
         if (Float.isNaN(s.cut().trailRoll)) {
             Vec3d f = Vec3d.fromPolar(p.getPitch(), yaw);
@@ -152,7 +152,7 @@ public final class SwingTracker {
         double roll = Math.toRadians(s.cut().trailRoll) * (s.offhand() ? -1 : 1);
         Vec3d[] b = Slash.basis(yaw, Math.max(-30f, Math.min(30f, p.getPitch())), roll);
         Vec3d center = eye.add(0, -0.25, 0).add(b[0].multiply(0.35));
-        int points = 9 + (int) (s.skill() * 8);
+        int points = 12 + (int) (s.skill() * 14);
         for (int i = 0; i < points; i++) {
             double a = -1.0 + 2.0 * i / (points - 1);
             Vec3d at = center.add(b[0].multiply(Math.cos(a) * reach)).add(b[1].multiply(Math.sin(a) * reach));
