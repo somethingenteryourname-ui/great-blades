@@ -65,6 +65,12 @@ public final class Moves {
                 case 1 -> GreatswordMoves.groundCleave(c);
                 default -> GreatswordMoves.titanQuake(c);
             }
+        } else if (blade.kind == BladeKind.DUAL) {
+            switch (slot) {
+                case 0 -> DualMoves.crossFang(c);
+                case 1 -> DualMoves.whirlwind(c);
+                default -> DualMoves.petalStorm(c);
+            }
         } else {
             switch (slot) {
                 case 0 -> KatanaMoves.windCutter(c);
@@ -73,11 +79,12 @@ public final class Moves {
             }
         }
         if (!NO_COOLDOWN.contains(p.getUuid())) {
-            double cd = blade.kind.cooldowns[slot] * blade.tier.cooldownFactor * (1.0 - 0.12 * c.tempest()) * Config.get().cooldownMultiplier;
+            double cd = blade.kind.cooldowns[slot] * blade.tier.cooldownFactor * (1.0 - 0.12 * c.tempest()) * (1.0 - 0.025 * c.mastery()) * Config.get().cooldownMultiplier;
             int ticks = Math.max(5, (int) Math.round(cd));
             ready[slot] = now + ticks;
             sendCooldown(p, slot, ticks, ticks);
         }
+        Mastery.add(p, blade.kind, 4);
         // moves wear the blade a little (not in creative)
         if (!p.isCreative()) stack.damage(slot == 2 ? 6 : 3, p, net.minecraft.entity.EquipmentSlot.MAINHAND);
     }

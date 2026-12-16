@@ -18,6 +18,8 @@ public class BladeItem extends Item {
     /** Second color (core / sparks). */
     public final int accent;
     public final String displayName;
+    /** For Twin Katanas: the blade shown in your off hand. */
+    public Item offhand;
 
     public BladeItem(Settings settings, BladeKind kind, BladeTier tier, int color, int accent, String displayName) {
         super(settings);
@@ -30,6 +32,10 @@ public class BladeItem extends Item {
 
     public boolean isGreatsword() {
         return kind == BladeKind.GREATSWORD;
+    }
+
+    public boolean isTwin() {
+        return kind == BladeKind.DUAL;
     }
 
     @Override

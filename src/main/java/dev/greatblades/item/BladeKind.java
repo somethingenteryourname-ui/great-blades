@@ -7,9 +7,21 @@ public enum BladeKind {
             new int[]{50, 120, 300}),
     KATANA("Katana", new String[]{"Wind Cutter", "Flash Step", "Thousand Cuts"},
             new String[]{"Three fast flying slashes", "Dash through enemies, then they get sliced", "A storm of slashes dices everything around the target"},
-            new int[]{40, 100, 320});
+            new int[]{40, 100, 320}),
+    DUAL("Twin Katanas", new String[]{"Cross Fang", "Whirlwind", "Petal Storm"},
+            new String[]{"Two slashes cross into a flying X", "Spin into a storm of blades that pulls enemies in", "Flash from enemy to enemy, slicing each one"},
+            new int[]{45, 110, 340});
 
     public final String label;
+
+    public String masteryName() {
+        return switch (this) {
+            case GREATSWORD -> "Greatsword";
+            case KATANA -> "Katana";
+            case DUAL -> "Twin Blade";
+        };
+    }
+
     public final String[] moves;
     public final String[] moveInfo;
     /** Base cooldowns in ticks for R, G, H. */

@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  "greatblades:dragonfang",
+  "greatblades:dragonfang"
+ ],
+ "result": {
+  "count": 1,
+  "id": "greatblades:twin_dragonfangs"
+ }
+}

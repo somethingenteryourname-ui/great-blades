@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  "greatblades:iron_katana",
+  "greatblades:iron_katana"
+ ],
+ "result": {
+  "count": 1,
+  "id": "greatblades:twin_iron_katanas"
+ }
+}

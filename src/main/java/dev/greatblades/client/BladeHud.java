@@ -46,15 +46,24 @@ public final class BladeHud {
         int x = sw / 2 + 98;
         int rowH = 11;
         int w = 132;
-        int y = sh - 3 * rowH - 4;
+        int y = sh - 4 * rowH - 4;
         if (x + w > sw - 2) {
             // narrow window: put the panel above the hotbar instead
             x = 4;
             y = 4;
         }
         int col = 0xFF000000 | blade.color;
-        ctx.fill(x - 2, y - 2, x + w, y + 3 * rowH, 0x88000000);
-        ctx.fill(x - 2, y - 2, x, y + 3 * rowH, col);
+        ctx.fill(x - 2, y - 2, x + w, y + 4 * rowH, 0x88000000);
+        ctx.fill(x - 2, y - 2, x, y + 4 * rowH, col);
+        // mastery row
+        int lvl = ClientMastery.level(mc.player.getId(), blade.kind);
+        int prog = ClientMastery.progress(mc.player.getId(), blade.kind);
+        int my = y + 3 * rowH;
+        String ml = "Mastery " + lvl + (lvl >= 10 ? " (max)" : "");
+        ctx.drawText(tr, Text.literal(ml), x + 3, my + 1, 0xFFFFD24A, true);
+        int mbx = x + w - 30, mbw = 26;
+        ctx.fill(mbx, my + 3, mbx + mbw, my + 7, 0xFF1E1E1E);
+        ctx.fill(mbx, my + 3, mbx + Math.round(mbw * (lvl >= 10 ? 1f : prog / 100f)), my + 7, 0xFFFFD24A);
         for (int i = 0; i < 3; i++) {
             int ry = y + i * rowH;
             String key = keyName(i);

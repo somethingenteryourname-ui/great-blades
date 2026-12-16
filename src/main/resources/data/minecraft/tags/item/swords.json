@@ -1,13 +1,17 @@
 {
-  "replace": false,
-  "values": [
-    "greatblades:iron_greatsword",
-    "greatblades:diamond_greatsword",
-    "greatblades:netherite_greatsword",
-    "greatblades:titans_cleaver",
-    "greatblades:iron_katana",
-    "greatblades:diamond_katana",
-    "greatblades:netherite_katana",
-    "greatblades:dragonfang"
-  ]
+ "replace": false,
+ "values": [
+  "greatblades:iron_greatsword",
+  "greatblades:diamond_greatsword",
+  "greatblades:netherite_greatsword",
+  "greatblades:titans_cleaver",
+  "greatblades:iron_katana",
+  "greatblades:diamond_katana",
+  "greatblades:netherite_katana",
+  "greatblades:dragonfang",
+  "greatblades:twin_iron_katanas",
+  "greatblades:twin_diamond_katanas",
+  "greatblades:twin_netherite_katanas",
+  "greatblades:twin_dragonfangs"
+ ]
 }

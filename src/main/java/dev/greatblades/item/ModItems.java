@@ -26,6 +26,7 @@ public final class ModItems {
 
     public static BladeItem IRON_GREATSWORD, DIAMOND_GREATSWORD, NETHERITE_GREATSWORD, TITANS_CLEAVER;
     public static BladeItem IRON_KATANA, DIAMOND_KATANA, NETHERITE_KATANA, DRAGONFANG;
+    public static BladeItem TWIN_IRON, TWIN_DIAMOND, TWIN_NETHERITE, TWIN_DRAGONFANG;
     public static Item RUNE_STONE, RUNE_TITAN, RUNE_RENDING, RUNE_TEMPEST, RUNE_AFTERSHOCK;
 
     private ModItems() {
@@ -51,6 +52,7 @@ public final class ModItems {
                                    float damage, float speed, int durability, int color, int accent) {
         List<Text> lore = new ArrayList<>();
         lore.add(colored(tier.label + " " + kind.label, color));
+        if (kind == BladeKind.DUAL) lore.add(gray("One blade in each hand (keep your off hand free)"));
         String[] keys = {"R", "G", "H"};
         for (int i = 0; i < 3; i++) {
             lore.add(colored("[" + keys[i] + "] " + kind.moves[i], 0xFFFFFF));
@@ -59,6 +61,7 @@ public final class ModItems {
         if (tier == BladeTier.LEGENDARY) {
             lore.add(colored(kind == BladeKind.GREATSWORD ? "Molten edge: every hit sets enemies on fire" : "Void edge: every hit staggers enemies", accent));
         }
+        lore.add(gray("Mastery grows the more you fight with it"));
         Item.Settings settings = new Item.Settings().sword(material, damage, speed).rarity(tier.rarity)
                 .component(DataComponentTypes.LORE, new LoreComponent(lore));
         if (durability > 0) settings = settings.maxDamage(durability);
@@ -66,6 +69,19 @@ public final class ModItems {
         BladeItem item = register(id, s -> new BladeItem(s, kind, tier, color, accent, name), settings);
         BLADES.add(item);
         return item;
+    }
+
+    private static BladeItem twin(String id, String name, BladeTier tier, ToolMaterial material, float damage, float speed,
+                                  int durability, String offhandId, int color, int accent) {
+        BladeItem twin = blade(id, name, BladeKind.DUAL, tier, material, damage, speed, durability, color, accent);
+        Item.Settings off = new Item.Settings().maxCount(1).rarity(tier.rarity)
+                .component(DataComponentTypes.LORE, new LoreComponent(List.of(gray("The second blade of your twins."))));
+        if (tier == BladeTier.NETHERITE || tier == BladeTier.LEGENDARY) off = off.fireproof();
+        RegistryKey<Item> key = RegistryKey.of(RegistryKeys.ITEM, GreatBlades.id(offhandId));
+        OffhandBladeItem offhand = new OffhandBladeItem(off.registryKey(key), tier);
+        Registry.register(Registries.ITEM, key, offhand);   // not in the creative tab
+        twin.offhand = offhand;
+        return twin;
     }
 
     private static Item rune(String id, net.minecraft.registry.RegistryKey<net.minecraft.enchantment.Enchantment> ench,
@@ -99,6 +115,12 @@ public final class ModItems {
                 ToolMaterial.NETHERITE, 4.5f, -2.0f, 0, 0xFF3B3B, 0xFFB08A);
         DRAGONFANG = blade("dragonfang", "Dragonfang", BladeKind.KATANA, BladeTier.LEGENDARY,
                 ToolMaterial.NETHERITE, 7.0f, -1.8f, 4500, 0xC04DFF, 0xF2C9FF);
+
+        // Twin Katanas: two katanas crafted together, one in each hand. Faster and stronger.
+        TWIN_IRON = twin("twin_iron_katanas", "Twin Iron Katanas", BladeTier.IRON, ToolMaterial.IRON, 5.5f, -1.7f, 520, "offhand_iron_katana", 0xDCE6F0, 0xFFFFFF);
+        TWIN_DIAMOND = twin("twin_diamond_katanas", "Twin Diamond Katanas", BladeTier.DIAMOND, ToolMaterial.DIAMOND, 6.0f, -1.7f, 3100, "offhand_diamond_katana", 0x4DF0E8, 0xC8FFFB);
+        TWIN_NETHERITE = twin("twin_netherite_katanas", "Twin Netherite Katanas", BladeTier.NETHERITE, ToolMaterial.NETHERITE, 6.5f, -1.7f, 4000, "offhand_netherite_katana", 0xFF3B3B, 0xFFB08A);
+        TWIN_DRAGONFANG = twin("twin_dragonfangs", "Twin Dragonfangs", BladeTier.LEGENDARY, ToolMaterial.NETHERITE, 9.0f, -1.5f, 9000, "offhand_dragonfang", 0xC04DFF, 0xF2C9FF);
 
         RUNE_STONE = register("rune_stone", Item::new, new Item.Settings().rarity(Rarity.UNCOMMON)
                 .component(DataComponentTypes.LORE, new LoreComponent(List.of(gray("Blank rune. Craft it into a power-up rune.")))));

@@ -18,6 +18,7 @@ public final class Net {
         PayloadTypeRegistry.playS2C().register(CooldownS2C.ID, CooldownS2C.CODEC);
         PayloadTypeRegistry.playS2C().register(AnimS2C.ID, AnimS2C.CODEC);
         PayloadTypeRegistry.playS2C().register(ShakeS2C.ID, ShakeS2C.CODEC);
+        PayloadTypeRegistry.playS2C().register(MasteryS2C.ID, MasteryS2C.CODEC);
     }
 
     public static void initServerReceivers() {

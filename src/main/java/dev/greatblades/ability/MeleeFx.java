@@ -35,6 +35,8 @@ public final class MeleeFx {
         float width = (float) ((big ? 3.6 : 2.6) * Math.max(1.0, target.getHeight() / 1.8));
         Vec3d front = at.subtract(c.look().multiply(0.35));
         Slash.flash(c, Vfx.Sprite.SLASH, front, p.getYaw(), p.getPitch() * 0.6f, roll, width, blade.color, 1, 1, 2);
+        if (blade.isTwin()) Slash.flash(c, Vfx.Sprite.SLASH, front, p.getYaw(), p.getPitch() * 0.6f, -roll, width * 0.9f, blade.accent, 1, 1, 2);
+        Mastery.add(p, blade.kind, 2);
         Fx.p(c.w(), Fx.dust(blade.color, big ? 1.5f : 1.0f), at, big ? 14 : 8, 0.35, 0.05);
         Fx.p(c.w(), ParticleTypes.SWEEP_ATTACK, at, 1, 0.1, 0);
         if (big) {

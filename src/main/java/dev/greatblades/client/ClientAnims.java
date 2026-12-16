@@ -30,9 +30,16 @@ public final class ClientAnims {
         if (p == null) return null;
         if (p.progress(System.currentTimeMillis()) >= 1f) {
             PLAYING.remove(entityId);
-            return null;
+            followUp(entityId, p.anim());
+            return get(entityId);
         }
         return p;
+    }
+
+    /** Mastered fighters (mastery 6+) finish every move with a flourish of the blade. */
+    private static void followUp(int entityId, Anim finished) {
+        if (finished == Anim.FLOURISH || finished == Anim.RAISE) return;
+        if (ClientMastery.level(entityId, ClientMastery.heldKind(entityId)) >= 6) start(entityId, Anim.FLOURISH);
     }
 
     public static void clear() {

@@ -5,6 +5,7 @@ import dev.greatblades.item.Anim;
 import dev.greatblades.item.BladeItem;
 import dev.greatblades.net.AnimS2C;
 import dev.greatblades.net.CooldownS2C;
+import dev.greatblades.net.MasteryS2C;
 import dev.greatblades.net.ShakeS2C;
 import dev.greatblades.net.UseMoveC2S;
 import net.fabricmc.api.ClientModInitializer;
@@ -40,12 +41,16 @@ public final class GreatBladesClient implements ClientModInitializer {
                 BladeHud.setCooldown(payload.slot(), payload.ticks(), payload.total()));
         ClientPlayNetworking.registerGlobalReceiver(AnimS2C.ID, (payload, context) ->
                 ClientAnims.start(payload.entityId(), Anim.byId(payload.anim())));
+        ClientPlayNetworking.registerGlobalReceiver(MasteryS2C.ID, (payload, context) ->
+                ClientMastery.set(payload.entityId(), payload.levels(), payload.progress()));
         ClientPlayNetworking.registerGlobalReceiver(ShakeS2C.ID, (payload, context) ->
                 CameraFx.start(payload.strength(), payload.ticks(), payload.kick()));
 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             ClientAnims.clear();
             BladeHud.clear();
+            ClientMastery.clear();
+            SwingTracker.clear();
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(GreatBladesClient::onTick);
@@ -56,6 +61,7 @@ public final class GreatBladesClient implements ClientModInitializer {
     private static void onTick(MinecraftClient client) {
         CameraFx.tick();
         BladeHud.tick();
+        SwingTracker.tick(client);
         KeyBinding[] keys = {moveR, moveG, moveH};
         boolean holding = client.player != null && client.currentScreen == null
                 && client.player.getMainHandStack().getItem() instanceof BladeItem;

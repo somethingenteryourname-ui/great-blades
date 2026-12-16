@@ -15,7 +15,15 @@ public enum Anim {
     /** katana: spinning flurry of cuts, then a final rising cut */
     KT_FLURRY(38),
     /** raise the freshly forged blade to the sky */
-    RAISE(40);
+    RAISE(40),
+    /** twin katanas: both blades raised crossed, then slashed outward */
+    DUAL_CROSS(18),
+    /** twin katanas: arms out, spinning */
+    DUAL_SPIN(34),
+    /** twin katanas: fast alternating slashes from both hands */
+    DUAL_CHAIN(40),
+    /** after a move, a mastered fighter flicks and twirls the blade (client only) */
+    FLOURISH(16);
 
     /** Length in ticks. */
     public final int ticks;

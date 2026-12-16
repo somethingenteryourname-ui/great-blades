@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "greatblades:item/twin_netherite_katana_icon"
+ }
+}

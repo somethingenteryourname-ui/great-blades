@@ -1,6 +1,8 @@
 package dev.greatblades.client.test;
 
 import dev.greatblades.ability.Forge;
+import dev.greatblades.ability.Mastery;
+import dev.greatblades.item.BladeKind;
 import dev.greatblades.ability.Moves;
 import dev.greatblades.fx.Vfx;
 import dev.greatblades.item.ModEnchants;
@@ -109,6 +111,14 @@ public class BladeFxGameTest implements FabricClientGameTest {
         ctx.waitTicks(6);
     }
 
+    private static void swing(TestSingleplayerContext sp) {
+        sp.getServer().runOnServer(server -> player(server).swingHand(Hand.MAIN_HAND, true));
+    }
+
+    private static void mastery(TestSingleplayerContext sp, BladeKind kind, int level) {
+        sp.getServer().runOnServer(server -> Mastery.set(player(server), kind, level));
+    }
+
     @Override
     public void runTest(ClientGameTestContext ctx) {
         ctx.runOnClient(mc -> {
@@ -164,6 +174,32 @@ public class BladeFxGameTest implements FabricClientGameTest {
             move(sp, 0);
             shots(ctx, "06_pose_triple", 2, 7);
             clean(sp);
+
+            // ---- normal attack swings: a beginner (mastery 0) and a master (mastery 10), from the front
+            give(sp, ModItems.NETHERITE_GREATSWORD);
+            mastery(sp, BladeKind.GREATSWORD, 0);
+            ctx.waitTicks(30);
+            swing(sp);
+            shots(ctx, "07_swing_greatsword_lvl0", 3, 7);
+            ctx.waitTicks(30);
+            mastery(sp, BladeKind.GREATSWORD, 10);
+            ctx.waitTicks(3);
+            swing(sp);
+            shots(ctx, "08_swing_greatsword_lvl10_a", 3, 6);
+            ctx.waitTicks(4);
+            swing(sp);
+            shots(ctx, "08_swing_greatsword_lvl10_b", 3, 6);
+            ctx.waitTicks(4);
+            swing(sp);
+            shots(ctx, "08_swing_greatsword_lvl10_c", 3, 6);
+            give(sp, ModItems.DIAMOND_KATANA);
+            mastery(sp, BladeKind.KATANA, 10);
+            ctx.waitTicks(30);
+            for (int i = 0; i < 4; i++) {
+                swing(sp);
+                shots(ctx, "09_swing_katana_lvl10_" + i, 2, 4);
+                ctx.waitTicks(3);
+            }
             sp.getServer().runCommand("greatblades destruction true");
 
             // ---- greatsword R: Crescent Wave into a stone wall with husks in front
@@ -259,6 +295,45 @@ public class BladeFxGameTest implements FabricClientGameTest {
             });
             ctx.waitTicks(10);
             ctx.takeScreenshot("26_rune_powered");
+
+            // ---- twin katanas: one blade in each hand, swings alternate hands, and their three moves
+            stage(ctx, sp, x += 200, ModItems.TWIN_NETHERITE, 0, null);
+            mastery(sp, BladeKind.DUAL, 10);
+            ctx.waitTicks(12);
+            ctx.takeScreenshot("27_twins_first_person");
+            view(ctx, Perspective.THIRD_PERSON_FRONT);
+            ctx.waitTicks(3);
+            ctx.takeScreenshot("28_twins_front");
+            swing(sp);
+            shots(ctx, "29_twins_swing_a", 2, 4);
+            ctx.waitTicks(3);
+            swing(sp);
+            shots(ctx, "29_twins_swing_b", 2, 4);
+            view(ctx, Perspective.FIRST_PERSON);
+            ctx.waitTicks(10);
+            swing(sp);
+            shots(ctx, "30_twins_swing_fp_a", 3);
+            ctx.waitTicks(4);
+            swing(sp);
+            shots(ctx, "30_twins_swing_fp_b", 3);
+            sp.getServer().runOnServer(server -> System.out.println("TWIN_TEST offhand=" + player(server).getOffHandStack().getItem()));
+
+            stage(ctx, sp, x += 200, ModItems.TWIN_NETHERITE, 3, "fill ~-6 ~ ~11 ~6 ~6 ~13 minecraft:oak_planks");
+            view(ctx, Perspective.THIRD_PERSON_BACK);
+            ctx.waitTicks(8);
+            move(sp, 0);
+            shots(ctx, "31_cross_fang", 7, 11, 20);
+            stage(ctx, sp, x += 200, ModItems.TWIN_NETHERITE, 5, null);
+            view(ctx, Perspective.THIRD_PERSON_BACK);
+            ctx.waitTicks(8);
+            move(sp, 1);
+            shots(ctx, "32_whirlwind", 8, 16, 30);
+            stage(ctx, sp, x += 200, ModItems.TWIN_DRAGONFANG, 5, null);
+            view(ctx, Perspective.THIRD_PERSON_BACK);
+            ctx.waitTicks(8);
+            move(sp, 2);
+            shots(ctx, "33_petal_storm", 5, 13, 24, 34);
+            view(ctx, Perspective.FIRST_PERSON);
         }
     }
 }

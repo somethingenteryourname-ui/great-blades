@@ -138,8 +138,7 @@ BLADES = {
     'dragonfang': Katana('#B48CFF', '#3A2452', '#24163A', '#F2C9FF', '#0C0614', '#7A2BC0', '#3E1266', '#120A1E', '#C04DFF', '#F2C9FF'),
 }
 
-for name, spec in BLADES.items():
-    blade_texture(spec).save(os.path.join(TEX, name + '.png'))
+# (the in-game blade textures are made by gen_blades.py: realistic 64x64 with a shine animation)
 
 # ------------------------------------------------------------------ runes (16x16)
 def rune(name, glyph_color, glyph):

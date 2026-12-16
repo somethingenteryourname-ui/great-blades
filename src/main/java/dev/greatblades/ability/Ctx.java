@@ -11,7 +11,7 @@ import net.minecraft.util.math.Vec3d;
 
 /** Everything a move needs: who, where, which blade, and how strong it is with its enchantments. */
 public record Ctx(ServerPlayerEntity p, ServerWorld w, ItemStack stack, BladeItem blade,
-                  int titan, int rending, int tempest, int aftershock) {
+                  int titan, int rending, int tempest, int aftershock, int mastery) {
 
     public static Ctx of(ServerPlayerEntity p, ItemStack stack, BladeItem blade) {
         ServerWorld w = (ServerWorld) p.getEntityWorld();
@@ -19,12 +19,14 @@ public record Ctx(ServerPlayerEntity p, ServerWorld w, ItemStack stack, BladeIte
                 ModEnchants.level(w, stack, ModEnchants.TITANS_EDGE),
                 ModEnchants.level(w, stack, ModEnchants.RENDING),
                 ModEnchants.level(w, stack, ModEnchants.TEMPEST),
-                ModEnchants.level(w, stack, ModEnchants.AFTERSHOCK));
+                ModEnchants.level(w, stack, ModEnchants.AFTERSHOCK),
+                Mastery.level(p, blade.kind));
     }
 
     /** Damage multiplier for moves: blade tier, Titan's Edge (+20% per level) and the setting. */
     public float power() {
-        return (float) (blade.tier.power * (1.0 + 0.2 * titan) * Config.get().damageMultiplier);
+        double twins = blade.isTwin() ? 1.2 : 1.0;
+        return (float) (blade.tier.power * twins * (1.0 + 0.2 * titan) * (1.0 + 0.05 * mastery) * Config.get().damageMultiplier);
     }
 
     /** Size multiplier: a bit from the tier, more from Rending. */
